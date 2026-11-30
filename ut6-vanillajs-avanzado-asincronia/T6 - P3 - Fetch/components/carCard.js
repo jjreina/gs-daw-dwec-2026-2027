@@ -1,0 +1,20 @@
+export const carCard = (car) => {
+  const card = document.createElement("div");
+  card.classList.add("card");
+  const cardHeader = document.createElement("div");
+  cardHeader.classList.add("card-header");
+  const h3 = document.createElement("h3");
+  h3.textContent = `Fabricante: ${car.make} `;
+  h3.classList.add("card-title");
+  const pHeader = document.createElement("p");
+  pHeader.textContent = `Modelo: ${car.model}`;
+  pHeader.classList.add("card-description");
+  const cardContent = document.createElement("div");
+  cardContent.classList.add("card-content");
+  const pContent = pHeader.cloneNode();
+  pContent.textContent = `Tipo: ${car.type}`;
+  cardHeader.append(h3, pHeader);
+  cardContent.append(pContent);
+  card.append(cardHeader, cardContent);
+  return card;
+};
