@@ -21,17 +21,24 @@ const createSpan = (text) => {
   return span;
 };
 
-export const containerRadioGroup = (makes, containerCars) => {
-  const containerHeader = document.querySelector(".radio-group");
+const handleMakeChange = async (event, containerCars) => {
+  try {
+    containerCars.textContent = "";
+    const cars = await fetchCarDataByMake(event.target.value);
+    cars.forEach((car) => {
+      containerCars.append(carCard(car));
+    });
+  } catch (error) {
+    console.error(error);
+  }
+};
+
+export const containerRadioGroup = (makes, containerHeader, containerCars) => {
   makes.forEach((make) => {
     const label = createLabel("radio-label");
     const input = createInput(make);
     input.addEventListener("change", async (event) => {
-      containerCars.textContent = "";
-      const cars = await fetchCarDataByMake(event.target.value);
-      cars.forEach((car) => {
-        containerCars.append(carCard(car));
-      });
+      handleMakeChange(event, containerCars);
     });
     const span = createSpan(make);
     label.append(input, span);
